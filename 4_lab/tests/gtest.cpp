@@ -82,7 +82,7 @@ TEST(ArrayOfFiguresTest, DeleteFigureByIndexBaseType) {
     EXPECT_EQ(arr.number_of_figures_value(), 1);
 }
 
-// Тесты для Array_of_figures<Rhomb<double>> (массив конкретного типа)
+// Тесты для Array_of_figures<Rhomb<double>> 
 TEST(ArrayOfFiguresTest, RhombSpecificArray) {
     Array_of_figures<Rhomb<double>> arr(5);
     
@@ -217,6 +217,30 @@ TEST(ArrayOfFiguresTest, IntSpecificArrays) {
     // Проверяем площадь для ромба с int координатами
     auto rhomb = rhomb_arr[0];
     EXPECT_NEAR(rhomb->area_of_figure(), 2.0, EPSILON);
+}
+
+// Тесты для проверки площадей с разными скалярными типами
+TEST(FigureAreaTest, AreaWithDifferentScalarTypes) {
+    // Double тип
+    auto rhomb_double = std::make_shared<Rhomb<double>>(
+        Point<double>(0, 1), Point<double>(1, 0),
+        Point<double>(0, -1), Point<double>(-1, 0)
+    );
+    EXPECT_NEAR(rhomb_double->area_of_figure(), 2.0, EPSILON);
+    
+    // Float тип
+    auto rhomb_float = std::make_shared<Rhomb<float>>(
+        Point<float>(0.0f, 1.0f), Point<float>(1.0f, 0.0f),
+        Point<float>(0.0f, -1.0f), Point<float>(-1.0f, 0.0f)
+    );
+    EXPECT_NEAR(rhomb_float->area_of_figure(), 2.0f, EPSILON);
+    
+    // Int тип
+    auto rhomb_int = std::make_shared<Rhomb<int>>(
+        Point<int>(0, 2), Point<int>(2, 0),
+        Point<int>(0, -2), Point<int>(-2, 0)
+    );
+    EXPECT_NEAR(rhomb_int->area_of_figure(), 8.0, EPSILON);
 }
 
 // Смешанные тесты с разными типами в одном тесте

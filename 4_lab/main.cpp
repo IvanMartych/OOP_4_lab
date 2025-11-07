@@ -7,7 +7,6 @@
 #include "include/array_of_figures.h"
 
 int main() {
-
     auto rhomb = std::make_shared<Rhomb<double>>(
         Point<double>(0, 1), Point<double>(1, 0), 
         Point<double>(0, -1), Point<double>(-1, 0)
@@ -32,6 +31,10 @@ int main() {
 
     std::cout << "Фигур в массиве: " << arr.number_of_figures_value() << std::endl;
     std::cout << "Общая площадь: " << arr.area_sum_of_all_figures() << std::endl;
+    std::cout << "Площадь каждой фигуры: " << std::endl;
+    arr.area_of_all_figures();
+    std::cout << "Геометрический центр каждой из фигур: "<< std::endl;
+    arr.center_of_all_figures();
 
     std::cout << "\n=== Array_of_figures<Rhomb<double>> ===" << std::endl;
     Array_of_figures<Rhomb<double>> rhomb_arr(2);
@@ -44,9 +47,8 @@ int main() {
 
     std::cout << "Ромбов в массиве: " << rhomb_arr.number_of_figures_value() << std::endl;
 
-    std::cout << "\n=== Удаление фигуры ===" << std::endl;
-    arr.delete_figure_by_index(1);
-    std::cout << "Фигур после удаления: " << arr.number_of_figures_value() << std::endl;
+    rhomb_arr.delete_figure_by_index(1);
+    std::cout << "Фигур после удаления из массива ромбов: " << rhomb_arr.number_of_figures_value() << std::endl;
 
     return 0;
 }

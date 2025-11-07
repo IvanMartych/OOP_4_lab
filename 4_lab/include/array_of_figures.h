@@ -84,7 +84,7 @@ class Array_of_figures{
         void center_of_all_figures() const{
             for (int i = 0; i < number_of_figures; i++){
                 const char* figure = "";
-                std::cout << "Center: " << figures[i]->center_of_figure() << std::endl;
+                std::cout << "Center: " << *(figures[i]->center_of_figure()) << std::endl;
             }
         }
         

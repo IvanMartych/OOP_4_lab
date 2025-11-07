@@ -6,6 +6,8 @@
 #include "include/hexagon.h"
 #include "include/array_of_figures.h"
 
+
+// :)
 int main() {
     auto rhomb = std::make_shared<Rhomb<double>>(
         Point<double>(0, 1), Point<double>(1, 0), 
